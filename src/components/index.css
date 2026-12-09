@@ -1,22 +1,28 @@
 :root {
-  --midnight: #090A0D;
-  --charcoal: #17191F;
-  --accent: #FF7138;
-  --accent-hover: #FF895D;
-  --accent-glow: rgba(255, 113, 56, 0.18);
-  --soft-white: #F5F5F5;
-  --muted-text: #A1A1AA;
-  --border: rgba(245, 245, 245, 0.10);
-  --border-strong: rgba(245, 245, 245, 0.18);
+  --hero-page: #f6f4f0;
+  --hero-paper: #efe9df;
+  --hero-ink: #171412;
+  --hero-muted: #77716e;
+  --hero-accent: #ff4829;
+
+  --midnight: var(--hero-page);
+  --charcoal: var(--hero-paper);
+  --accent: var(--hero-accent);
+  --accent-hover: #e83d23;
+  --accent-glow: rgba(255, 72, 41, 0.18);
+  --soft-white: var(--hero-ink);
+  --muted-text: var(--hero-muted);
+  --border: rgba(23, 20, 18, 0.12);
+  --border-strong: rgba(23, 20, 18, 0.22);
 
   --bg: var(--midnight);
   --surface: var(--charcoal);
-  --surface-hover: #1D2027;
+  --surface-hover: #e7e0d6;
   --text-primary: var(--soft-white);
-  --text-secondary: #C2C2C8;
+  --text-secondary: #514a45;
   --text-muted: var(--muted-text);
-  --accent-dark: #D94E1C;
-  --accent-light: rgba(255, 113, 56, 0.10);
+  --accent-dark: #c8321b;
+  --accent-light: rgba(255, 72, 41, 0.10);
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', 'Manrope', sans-serif;
@@ -42,7 +48,7 @@
   --shadow-md: 0 24px 70px rgba(0, 0, 0, 0.28);
   --shadow-lg: 0 32px 90px rgba(0, 0, 0, 0.38);
   --transition: 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
-  color-scheme: dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -65,7 +71,7 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 82% 8%, rgba(255, 113, 56, 0.055), transparent 24rem),
+    radial-gradient(circle at 82% 8%, rgba(255, 72, 41, 0.055), transparent 24rem),
     var(--bg);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -108,7 +114,7 @@ ul {
 
 ::selection {
   background: var(--accent);
-  color: var(--midnight);
+  color: var(--hero-page);
 }
 
 :focus-visible {
@@ -135,7 +141,7 @@ ul {
   overflow: hidden;
   border-top: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 86% 20%, rgba(255, 113, 56, 0.075), transparent 34rem),
+    radial-gradient(ellipse at 86% 20%, rgba(255, 72, 41, 0.075), transparent 34rem),
     var(--midnight);
 }
 
@@ -215,13 +221,13 @@ ul {
 
 .btn-primary {
   background: var(--accent);
-  color: var(--midnight);
-  box-shadow: 0 12px 36px rgba(255, 113, 56, 0.14);
+  color: var(--hero-page);
+  box-shadow: 0 12px 36px rgba(255, 72, 41, 0.14);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  box-shadow: 0 16px 44px rgba(255, 113, 56, 0.22);
+  box-shadow: 0 16px 44px rgba(255, 72, 41, 0.22);
 }
 
 .btn-secondary {
@@ -232,7 +238,7 @@ ul {
 
 .btn-secondary:hover {
   border-color: var(--soft-white);
-  background: rgba(245, 245, 245, 0.04);
+  background: rgba(23, 20, 18, 0.04);
 }
 
 .btn-sm {
@@ -269,7 +275,7 @@ ul {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #343740;
+  background: #c9c1b6;
   border-radius: 8px;
 }
 

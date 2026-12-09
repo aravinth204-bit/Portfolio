@@ -1,11 +1,10 @@
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './index.css';
 import './MotionChrome.css';
 
-import Navbar from './Navbar';
-import Hero from './Hero';
+import Elias from './ui/elias-author-hero';
 import Services from './Services';
 import Projects from './Projects';
 import Skills from './Skills';
@@ -14,20 +13,13 @@ import About from './About';
 import Experience from './Experience';
 import Contact from './Contact';
 import Footer from './Footer';
-import { IntroCurtain, MotionChrome } from './MotionChrome';
+import { MotionChrome } from './MotionChrome';
 import MotionJourney from './MotionJourney';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [introReady, setIntroReady] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const completeIntro = useCallback(() => setIntroReady(true), []);
-
   useLayoutEffect(() => {
-    if (!introReady) return undefined;
-
     const media = gsap.matchMedia();
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -297,17 +289,45 @@ export default function App() {
     });
 
     return () => media.revert();
-  }, [introReady]);
+  }, []);
 
   return (
     <>
-      {!introReady && <IntroCurtain onComplete={completeIntro} />}
       <MotionChrome />
-      <Navbar />
+      <Elias
+        brand={{ name: 'ARAVINTH', href: '#top' }}
+        navLinks={{
+          left: [
+            { label: 'Home', href: '#top', active: true },
+            { label: 'About', href: '#about' },
+          ],
+          right: [
+            { label: 'Work', href: '#projects' },
+            { label: 'Contact', href: '#contact' },
+          ],
+        }}
+        navCta={{ label: 'Let’s talk', href: '#contact' }}
+        name={{ first: 'Aravinth', last: 'Sathish' }}
+        intro={{
+          roles: ['Frontend Developer', 'UI Engineer'],
+          headline: ['Building better', 'web experiences.'],
+          description: 'I create fast, useful websites with React.',
+        }}
+        portrait={{
+          src: '/aravinth-portrait-cutout.png',
+          alt: 'Aravinth Sathish',
+          width: 1024,
+          height: 1536,
+        }}
+        socialLinks={[
+          { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aravinth-frontend-devloper' },
+          { label: 'GitHub', href: 'https://github.com/aravinth204-bit' },
+          { label: 'WhatsApp', href: 'https://wa.me/918778017989' },
+        ]}
+      />
       <div className="motion-page">
         <MotionJourney />
         <main id="main-content" tabIndex="-1">
-          <Hero introReady={introReady} />
           <Services />
           <Projects />
           <Skills />

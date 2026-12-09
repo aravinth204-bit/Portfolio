@@ -68,14 +68,14 @@ export default function Footer() {
                 style={{
                   width: 42,
                   height: 42,
-                  background: 'rgba(255,255,255,0.08)',
+                  background: 'rgba(23,20,18,0.05)',
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'rgba(255,255,255,0.85)',
+                  color: 'rgba(23,20,18,0.85)',
                   transition: 'var(--transition)',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  border: '1px solid rgba(23,20,18,0.12)',
                   textDecoration: 'none',
                 }}
                 onMouseEnter={e => { 
@@ -84,8 +84,8 @@ export default function Footer() {
                   e.currentTarget.style.transform = 'translateY(-2px)'; 
                 }}
                 onMouseLeave={e => { 
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; 
-                  e.currentTarget.style.color = 'rgba(255,255,255,0.85)';
+                  e.currentTarget.style.background = 'rgba(23,20,18,0.05)';
+                  e.currentTarget.style.color = 'rgba(23,20,18,0.85)';
                   e.currentTarget.style.transform = 'translateY(0)'; 
                 }}
               >
@@ -100,8 +100,8 @@ export default function Footer() {
             className="footer-motion"
             data-magnetic
             style={{
-              background: 'rgba(255,113,56,0.12)',
-              border: '1px solid rgba(255,113,56,0.3)',
+              background: 'rgba(255,72,41,0.12)',
+              border: '1px solid rgba(255,72,41,0.3)',
               color: 'var(--accent)',
               padding: '0.6rem 1.2rem',
               borderRadius: 'var(--radius-sm)',
@@ -111,8 +111,8 @@ export default function Footer() {
               fontFamily: 'inherit',
               transition: 'var(--transition)',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,113,56,0.2)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,113,56,0.12)'}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,72,41,0.2)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,72,41,0.12)'}
           >
             ↑ Back to Top
           </button>

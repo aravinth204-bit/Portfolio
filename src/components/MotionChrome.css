@@ -84,7 +84,7 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid rgba(245, 245, 245, 0.5);
+  border: 1px solid rgba(23, 20, 18, 0.45);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
@@ -125,8 +125,8 @@
   left: max(1rem, calc((100vw - var(--container)) / 2));
   width: clamp(2.75rem, 8vw, 6rem);
   height: 1px;
-  background: linear-gradient(90deg, var(--accent), rgba(255, 113, 56, 0.12));
-  box-shadow: 0 0 12px rgba(255, 113, 56, 0.24);
+  background: linear-gradient(90deg, var(--accent), rgba(255, 72, 41, 0.12));
+  box-shadow: 0 0 12px rgba(255, 72, 41, 0.24);
   transform: scaleX(1);
   transform-origin: left center;
   pointer-events: none;
@@ -160,7 +160,7 @@
 }
 
 .journey-track {
-  stroke: rgba(245, 245, 245, 0.09);
+  stroke: rgba(23, 20, 18, 0.1);
   stroke-width: 1;
 }
 
