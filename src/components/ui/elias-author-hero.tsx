@@ -765,72 +765,74 @@ const HeroNavbar = () => {
   }, [menuOpen, closeMenu])
 
   return (
-    <header className='ea-wrap'>
-      <nav aria-label='Main' className={cn('ea-nav', menuOpen && 'ea-nav-menu-open')}>
-        <button
-          type='button'
-          className='ea-mobile-menu-toggle'
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls='ea-nav-left ea-nav-right'
-          onClick={() => setMenuOpen(open => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <a
-          href={BRAND.href}
-          className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
-        >
-          <m.span
-            className='block'
-            initial={{ transform: 'translateY(105%)' }}
-            animate={started ? { transform: 'translateY(0%)' } : undefined}
-            transition={reveal(reduceMotion, MOTION.delays.nav, 0.9)}
+    <header className='ea-header'>
+      <div className='ea-wrap'>
+        <nav aria-label='Main' className={cn('ea-nav', menuOpen && 'ea-nav-menu-open')}>
+          <a
+            href={BRAND.href}
+            className='ea-nav-logo font-ea-display text-ea-accent'
           >
-            {BRAND.name}
-          </m.span>
-        </a>
+            <m.span
+              style={{ display: 'block' }}
+              initial={{ transform: 'translateY(105%)' }}
+              animate={started ? { transform: 'translateY(0%)' } : undefined}
+              transition={reveal(reduceMotion, MOTION.delays.nav, 0.9)}
+            >
+              {BRAND.name}
+            </m.span>
+          </a>
 
-        {(NAV_STATUS.label || NAV_STATUS.detail) && (
-          <m.p
-            className='ea-nav-status'
-            initial={{ opacity: 0 }}
-            animate={started ? { opacity: 1 } : undefined}
-            transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
+          {(NAV_STATUS.label || NAV_STATUS.detail) && (
+            <m.p
+              className='ea-nav-status'
+              initial={{ opacity: 0 }}
+              animate={started ? { opacity: 1 } : undefined}
+              transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
+            >
+              <span aria-hidden className='ea-nav-status-dot' />
+              {NAV_STATUS.label}
+              <span aria-hidden className='text-ea-accent'>
+                ·
+              </span>
+              <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
+            </m.p>
+          )}
+
+          <ul className='ea-nav-left' id='ea-nav-left'>
+            {left.map((link, index) => (
+              <NavLink key={link.label} {...link} step={left.length - 1 - index} onClick={closeMenu} />
+            ))}
+          </ul>
+
+          <ul className='ea-nav-right' id='ea-nav-right'>
+            {right.map((link, index) => (
+              <NavLink key={link.label} {...link} step={index} onClick={closeMenu} />
+            ))}
+          </ul>
+
+          <m.div
+            className='ea-nav-cta'
+            initial={{ opacity: 0, transform: 'translateY(8px)' }}
+            animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+            transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
           >
-            <span aria-hidden className='ea-nav-status-dot' />
-            {NAV_STATUS.label}
-            <span aria-hidden className='text-ea-accent'>
-              ·
-            </span>
-            <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
-          </m.p>
-        )}
+            {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
+          </m.div>
 
-        <ul className='ea-nav-left' id='ea-nav-left'>
-          {left.map((link, index) => (
-            <NavLink key={link.label} {...link} step={left.length - 1 - index} onClick={closeMenu} />
-          ))}
-        </ul>
-
-        <ul className='ea-nav-right' id='ea-nav-right'>
-          {right.map((link, index) => (
-            <NavLink key={link.label} {...link} step={index} onClick={closeMenu} />
-          ))}
-        </ul>
-
-        <m.div
-          className='ea-nav-cta'
-          initial={{ opacity: 0, transform: 'translateY(8px)' }}
-          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-          transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
-        >
-          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
-        </m.div>
-      </nav>
+          <button
+            type='button'
+            className='ea-mobile-menu-toggle'
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls='ea-nav-left ea-nav-right'
+            onClick={() => setMenuOpen(open => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </nav>
+      </div>
     </header>
   )
 }
@@ -1808,11 +1810,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-hero > header {
   position: fixed;
-  z-index: 40;
-  top: 20px;
+  z-index: 900;
+  top: 0;
   left: 0;
   width: 100%;
-  background: var(--color-ea-page);
+  background: rgba(246, 244, 240, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(23, 20, 18, 0.08);
 }
 
 html {
@@ -1901,32 +1906,37 @@ html {
 
 @media (max-width: 639px) {
   .ea-nav {
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    justify-content: stretch;
-    row-gap: 8px;
-    padding: 10px 16px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 0;
+    padding: 10px 0;
   }
 
   .ea-nav-logo {
-    grid-row: 1;
-    grid-column: 2;
-    justify-self: center;
+    display: none;
   }
 
   .ea-mobile-menu-toggle {
     grid-row: 1;
-    grid-column: 1;
-    justify-self: start;
+    grid-column: 2;
+    justify-self: end;
     display: grid;
     width: 42px;
     height: 42px;
     align-content: center;
     justify-items: center;
     gap: 5px;
-    border: 1px solid var(--color-ea-ink);
+    border: 1px solid rgba(23, 20, 18, 0.28);
     border-radius: 50%;
-    background: transparent;
+    background: var(--color-ea-page);
     color: var(--color-ea-ink);
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .ea-mobile-menu-toggle:hover {
+    border-color: var(--color-ea-ink);
   }
 
   .ea-mobile-menu-toggle span {
@@ -1949,19 +1959,17 @@ html {
     transform: translateY(-6.5px) rotate(-45deg);
   }
 
-  .ea-nav-cta {
-    grid-row: 1;
-    grid-column: 3;
-    margin-right: 12px;
-  }
-
   .ea-nav:not(.ea-nav-menu-open) .ea-nav-left,
-  .ea-nav:not(.ea-nav-menu-open) .ea-nav-right {
+  .ea-nav:not(.ea-nav-menu-open) .ea-nav-right,
+  .ea-nav:not(.ea-nav-menu-open) .ea-nav-cta {
     display: none;
   }
 
   .ea-nav-menu-open {
-    padding-bottom: 12px;
+    min-height: 100dvh;
+    align-content: start;
+    padding-bottom: 28px;
+    background: linear-gradient(180deg, rgba(246, 244, 240, 0.98) 0%, rgba(239, 233, 223, 0.98) 100%);
   }
 
   .ea-nav-menu-open .ea-nav-left,
@@ -1971,10 +1979,13 @@ html {
     flex-direction: column;
     gap: 0;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .ea-nav-menu-open .ea-nav-left {
     grid-row: 2;
+    margin-top: 24px;
   }
 
   .ea-nav-menu-open .ea-nav-right {
@@ -1983,10 +1994,37 @@ html {
 
   .ea-nav-menu-open .ea-nav-link {
     display: flex;
+    align-items: center;
     width: 100%;
-    min-height: 46px;
-    padding-inline: 12px;
+    min-height: 58px;
+    padding-inline: 4px;
     border-top: 1px solid var(--border);
+    font-size: 18px;
+  }
+
+  .ea-nav-menu-open .ea-nav-cta {
+    display: flex;
+    grid-row: 4;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    margin: 20px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .ea-nav-menu-open .ea-nav-cta .ea-cta {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+    padding-inline: 20px 5px;
+  }
+
+  .ea-nav-menu-open .ea-nav-cta .ea-cta-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 }
 
@@ -2057,8 +2095,19 @@ html {
 
 /* Menu type: medium capitals with open tracking; the current page is marked with a small orange dot */
 .ea-nav-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ea-ink);
   font-size: clamp(14px, 4vw, 16px);
+  font-weight: 500;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ea-nav-link[aria-current='page'] {
+  color: var(--color-ea-accent);
 }
 
 .ea-nav-link[aria-current='page']::before {
@@ -2067,10 +2116,19 @@ html {
   height: 6px;
   border-radius: 50%;
   background: currentColor;
+  flex-shrink: 0;
 }
 
 .ea-nav-logo {
+  display: inline-block;
+  overflow-y: clip;
+  color: var(--color-ea-accent);
+  font-family: var(--font-ea-display);
   font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 
 /**
@@ -2381,16 +2439,26 @@ html {
   display: block;
   width: 64cqw;
   height: 60cqw;
-  margin: 3cqw 0 0 auto;
+  margin: 3cqw auto 0;
   border-radius: 10px 10px 0 0;
   background: var(--color-ea-paper);
 }
 
-.ea-portrait {
+.ea-layer-portrait {
   position: absolute;
+  inset: 0;
   z-index: 1;
-  top: 9cqw;
-  left: -3cqw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ea-portrait {
+  position: relative;
+  z-index: 1;
+  top: auto;
+  left: auto;
   height: calc(100% - 9cqw);
   width: auto;
   max-width: none;
@@ -2849,6 +2917,9 @@ html {
 
   .ea-layer-portrait {
     z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
   }
 
   .ea-layer-base {
@@ -2968,10 +3039,12 @@ html {
    * it grows, never nearer than 221px, so the coat clears the social links and leaves MONROE's M readable
    */
   .ea-portrait {
+    position: relative;
     z-index: 2;
-    top: calc(100% - var(--ea-portrait-h));
-    left: var(--ea-portrait-left);
+    top: auto;
+    left: auto;
     height: var(--ea-portrait-h);
+    width: auto;
   }
 
   .ea-intro {
@@ -3051,13 +3124,17 @@ html {
 
 @media (max-width: 639px) {
   .ea-stage {
-    margin-top: 170px;
+    margin-top: 88px;
   }
 
   .ea-figure {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
+    min-height: clamp(370px, 102vw, 460px);
+    overflow: hidden;
   }
 
   .ea-figure::after {
@@ -3066,35 +3143,42 @@ html {
 
   .ea-layer-name {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     display: block;
     width: 100%;
+    padding-top: 8px;
   }
 
   .ea-name {
     width: 100%;
     align-items: center;
     text-align: center;
+    font-weight: 900;
+    text-transform: uppercase;
   }
 
   .ea-name-first {
     align-self: center;
     margin-left: 0;
-    font-size: clamp(54px, 18vw, 72px);
+    font-size: clamp(42px, 13.5vw, 62px);
   }
 
   .ea-name-last {
     align-self: center;
     margin-right: 0;
-    font-size: clamp(48px, 16vw, 64px);
+    font-size: clamp(36px, 11.5vw, 54px);
   }
 
   .ea-layer-portrait {
-    position: relative;
-    z-index: 1;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
     display: flex;
     width: 100%;
+    height: 100%;
+    align-items: flex-end;
     justify-content: center;
+    pointer-events: none;
   }
 
   .ea-portrait {
@@ -3102,9 +3186,9 @@ html {
     top: auto;
     left: auto;
     width: auto;
-    height: clamp(240px, 72vw, 300px);
+    height: clamp(330px, 92vw, 420px);
     max-width: 100%;
-    margin: 14px auto 0;
+    margin: 0 auto;
     object-fit: contain;
     object-position: center bottom;
   }
