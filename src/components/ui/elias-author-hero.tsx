@@ -752,6 +752,24 @@ const HeroNavbar = () => {
   // Vars
   const { left, right } = NAV_LINKS
   const closeMenu = useCallback(() => setMenuOpen(false), [])
+  const [activeHref, setActiveHref] = useState('#top')
+
+  useEffect(() => {
+    const targets = [...left, ...right].map(item => item.href).filter(href => href.startsWith('#'))
+    const handleScroll = () => {
+      let current = targets[0] ?? '#top'
+      for (const href of targets) {
+        const el = document.querySelector(href)
+        if (el && window.scrollY >= el.getBoundingClientRect().top + window.scrollY - 180) {
+          current = href
+        }
+      }
+      setActiveHref(current)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [left, right])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -800,13 +818,25 @@ const HeroNavbar = () => {
 
           <ul className='ea-nav-left' id='ea-nav-left'>
             {left.map((link, index) => (
-              <NavLink key={link.label} {...link} step={left.length - 1 - index} onClick={closeMenu} />
+              <NavLink
+                key={link.label}
+                {...link}
+                active={activeHref === link.href}
+                step={left.length - 1 - index}
+                onClick={closeMenu}
+              />
             ))}
           </ul>
 
           <ul className='ea-nav-right' id='ea-nav-right'>
             {right.map((link, index) => (
-              <NavLink key={link.label} {...link} step={index} onClick={closeMenu} />
+              <NavLink
+                key={link.label}
+                {...link}
+                active={activeHref === link.href}
+                step={index}
+                onClick={closeMenu}
+              />
             ))}
           </ul>
 
@@ -1639,12 +1669,11 @@ const HeroSection = () => {
       ref={sectionRef}
       id='top'
       aria-label={`${NAME.first} ${NAME.last}`}
-      className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative', cursorActive && 'ea-has-cursor')}
+      className='ea-hero bg-ea-page text-ea-ink font-ea-sans relative'
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
       <AuthorInkFilters />
-      {cursorActive && <InkCursor />}
       {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
@@ -3534,9 +3563,9 @@ const Elias = ({
     <EliasContext.Provider value={value}>
       <LazyMotion features={domAnimation}>
         <style>{BLOCK_CSS}</style>
-        <main data-slot='elias' className={cn('bg-ea-page', className)} style={FILL}>
+        <div data-slot='elias' className={cn('bg-ea-page', className)} style={FILL}>
           <HeroSection />
-        </main>
+        </div>
       </LazyMotion>
     </EliasContext.Provider>
   )

@@ -7,44 +7,34 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
   {
-    id: 'gym',
-    screenshot: '/gym.webp',
-    imageAlt: 'Screenshot of the Gym Website landing page',
-    title: 'Gym Website',
-    tagline: 'Fitness Brand Landing Page',
-    desc: 'Landing page for a gym brand with class schedules, trainer profiles and clear sign-up buttons.',
-    tags: ['React', 'CSS Animations', 'Responsive', 'UI/UX'],
-    liveUrl: 'https://gym-website-henna-seven.vercel.app/',
+    id: 'aari',
+    screenshot: '/aari.jpg',
+    imageAlt: 'Screenshot of the Aari Work website and admin portal',
+    title: 'Aari Work Studio',
+    tagline: 'Landing Page & Admin Portal',
+    desc: 'Custom embroidery showcase with a landing page for customers and an admin panel to manage designs and inquiries.',
+    tags: ['React', 'Admin Panel', 'Landing Page', 'Responsive'],
+    liveUrl: 'https://aari-work-web.vercel.app/',
   },
   {
-    id: 'chicken',
-    screenshot: '/chicken.webp',
-    imageAlt: 'Screenshot of the Chicken Sea e-commerce storefront',
-    title: 'Chicken Sea',
-    tagline: 'E-Commerce Meat Delivery Platform',
-    desc: 'Online meat delivery store for Erode with cart, checkout and order tracking.',
-    tags: ['React', 'Node.js', 'MongoDB', 'E-Commerce', 'REST API'],
-    liveUrl: 'https://local-chicken-shop-app.vercel.app/',
+    id: 'sugar-admin',
+    screenshot: '/Sugar-Admin.jpg',
+    imageAlt: 'Screenshot of the Sugar sales and inventory admin panel',
+    title: 'Sugar Admin Panel',
+    tagline: 'Sales & Inventory Management',
+    desc: 'Admin dashboard built to manage sugar stock, daily sales, orders, and business operations in one place.',
+    tags: ['React', 'Dashboard', 'Inventory', 'Admin UI'],
+    liveUrl: 'https://sugar-adminpannel.vercel.app/',
   },
   {
-    id: 'cricket',
-    screenshot: '/cricket.webp',
-    imageAlt: 'Screenshot of the Active 11s cricket scoring app',
-    title: 'Active 11s',
-    tagline: 'Real-Time Cricket Scoring PWA',
-    desc: 'Installable app for scoring local cricket matches, even on weak networks.',
-    tags: ['JavaScript', 'PWA', 'Service Workers', 'Offline Support'],
-    liveUrl: 'https://cricket-app-pied.vercel.app/',
-  },
-  {
-    id: 'grocery',
-    screenshot: '/grocery.webp',
-    imageAlt: 'Screenshot of the Grocery App shopping platform',
-    title: 'Grocery App',
-    tagline: 'Full-Stack Grocery Shopping Platform',
-    desc: 'Full-stack grocery store with search, cart, login and an admin dashboard.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Full Stack', 'Admin Dashboard'],
-    liveUrl: 'https://grocery-qcmn.vercel.app/',
+    id: 'isai',
+    screenshot: '/Isai.jpg',
+    imageAlt: 'Screenshot of the Isai ad-free music web app',
+    title: 'Isai',
+    tagline: 'Ad-Free Personal Music Web App',
+    desc: 'Personal music streaming web app built for distraction-free listening with zero ads and a clean player.',
+    tags: ['React', 'Audio Player', 'Ad-Free', 'Web App'],
+    liveUrl: 'https://play-infinity.vercel.app/',
   },
 ];
 
@@ -67,24 +57,9 @@ export default function Projects() {
       const cleanupHandlers = [];
 
       cards.forEach((card, index) => {
-        const nextCard = cards[index + 1];
-        if (nextCard) {
-          // Shrink and dim this card while the next one slides over it.
-          gsap.to(card.querySelector('.project-card-inner'), {
-            scale: 0.93,
-            '--stack-dim': 0.5,
-            transformOrigin: 'top center',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 85%',
-              end: 'top 20%',
-              scrub: true,
-            },
-          });
-        }
-
+        const isOdd = index % 2 === 0;
         const preview = card.querySelector('.project-preview');
+        const copy = card.querySelector('.project-copy');
         const imageFrame = card.querySelector('.project-preview-image-frame');
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -96,24 +71,15 @@ export default function Projects() {
 
         timeline
           .fromTo(
-            imageFrame,
-            { scale: 1.045, clipPath: 'inset(8% 5% 8% 5%)' },
-            { scale: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: 'power2.out' },
+            copy,
+            { x: isOdd ? -60 : 60, autoAlpha: 0 },
+            { x: 0, autoAlpha: 1, duration: 1.35, ease: 'power2.out' },
           )
           .fromTo(
-            [card.querySelector('.project-category'), card.querySelector('h3')],
-            { y: 18, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.58, stagger: 0.1, ease: 'power3.out' },
-            '-=0.66',
-          )
-          .fromTo(
-            [
-              card.querySelector('.project-description'),
-              card.querySelector('.project-footer'),
-            ],
-            { y: 12, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.48, stagger: 0.08, ease: 'power2.out' },
-            '-=0.3',
+            preview,
+            { x: isOdd ? 60 : -60, autoAlpha: 0 },
+            { x: 0, autoAlpha: 1, duration: 1.35, ease: 'power2.out' },
+            '<0.15',
           );
 
         if (pointerFine) {

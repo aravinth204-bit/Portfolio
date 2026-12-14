@@ -31,7 +31,6 @@ export default function Hero({ introReady }) {
   useEffect(() => {
     if (!introReady) return undefined;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cycleTimer = window.setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROLES.length);
     }, 3200);
@@ -43,8 +42,8 @@ export default function Hero({ introReady }) {
     const target = ROLES[roleIndex];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
-      setDisplayRole(target);
-      return undefined;
+      const frameId = window.requestAnimationFrame(() => setDisplayRole(target));
+      return () => window.cancelAnimationFrame(frameId);
     }
 
     const fullTarget = `${target[0]} ${target[1]}`;
