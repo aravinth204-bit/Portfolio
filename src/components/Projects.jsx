@@ -69,18 +69,27 @@ export default function Projects() {
           },
         });
 
-        timeline
-          .fromTo(
-            copy,
-            { x: isOdd ? -60 : 60, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 1.35, ease: 'power2.out' },
-          )
-          .fromTo(
-            preview,
-            { x: isOdd ? 60 : -60, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 1.35, ease: 'power2.out' },
-            '<0.15',
+        if (pointerFine) {
+          timeline
+            .fromTo(
+              copy,
+              { x: isOdd ? -60 : 60, autoAlpha: 0 },
+              { x: 0, autoAlpha: 1, duration: 1.35, ease: 'power2.out' },
+            )
+            .fromTo(
+              preview,
+              { x: isOdd ? 60 : -60, autoAlpha: 0 },
+              { x: 0, autoAlpha: 1, duration: 1.35, ease: 'power2.out' },
+              '<0.15',
+            );
+        } else {
+          // Touch screens: a short, light fade-up so the reveal never fights the scroll
+          timeline.fromTo(
+            [copy, preview],
+            { y: 24, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08, ease: 'power2.out' },
           );
+        }
 
         if (pointerFine) {
           const setTiltX = gsap.quickTo(imageFrame, 'rotationX', { duration: 0.32, ease: 'power3.out' });

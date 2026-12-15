@@ -96,8 +96,6 @@
 .skill-option {
   position: relative;
   background: var(--surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: clamp(1.4rem, 2.5vw, 1.85rem);
@@ -340,6 +338,22 @@
   .skill-card-featured,
   .skill-card-secondary {
     padding: 1.25rem;
+  }
+}
+
+/* Phones and tablets: drop the blur filters and stacked glows, which are costly to repaint while scrolling.
+   The radial gradients already fade softly, so they look almost the same. */
+@media (max-width: 992px), (hover: none) {
+  .skills-ambient-glow,
+  .card-ambient-spotlight {
+    filter: none;
+  }
+
+  .skill-option,
+  .skill-card-featured,
+  .skill-option:hover,
+  .skill-card-featured:hover {
+    box-shadow: 0 10px 24px rgba(23, 20, 18, 0.07);
   }
 }
 
