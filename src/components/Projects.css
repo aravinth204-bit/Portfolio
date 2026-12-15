@@ -115,7 +115,7 @@
   background: rgba(9, 10, 13, 0.82);
   padding: 0.55rem 0.75rem;
   color: var(--soft-white);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   opacity: 0;
   transform: translateY(6px);
@@ -159,8 +159,8 @@
 
 .project-category {
   margin-bottom: 0.8rem;
-  color: var(--accent);
-  font-size: 0.74rem;
+  color: var(--accent-text);
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.5;
 }
@@ -199,7 +199,7 @@
 .project-tags li {
   position: relative;
   color: var(--muted-text);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -233,7 +233,7 @@
 .project-cta:hover {
   gap: 0.85rem;
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .project-cta svg {

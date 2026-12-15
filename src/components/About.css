@@ -57,7 +57,7 @@
 .about-portrait figcaption {
   padding: 0.8rem 0;
   color: var(--muted-text);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -92,7 +92,7 @@
 
 .about-details dt {
   color: var(--muted-text);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -166,7 +166,7 @@
 }
 
 .about-resume:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (max-width: 480px) {

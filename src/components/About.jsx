@@ -12,7 +12,7 @@ export default function About() {
           <figure className="about-portrait reveal">
             <div className="about-portrait-image">
               <img
-                src="/Confident%20Monochrome%20About%20Portrait.png"
+                src="/about-portrait.webp"
                 alt="Aravinth Sathish, frontend developer"
                 width="1024"
                 height="1536"

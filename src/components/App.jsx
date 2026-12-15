@@ -313,7 +313,7 @@ export default function App() {
           description: 'I create fast, useful websites with React.',
         }}
         portrait={{
-          src: '/aravinth-portrait-cutout.png',
+          src: '/aravinth-portrait-cutout.webp',
           alt: 'Aravinth Sathish',
           width: 1024,
           height: 1536,

@@ -198,15 +198,6 @@ export default function Footer() {
           gap: 2.25rem;
         }
 
-        .wave-footer-heading {
-          margin-bottom: 1rem;
-          color: var(--soft-white);
-          font-family: var(--font-display);
-          font-size: 1.45rem;
-          font-weight: 700;
-          letter-spacing: -0.03em;
-        }
-
         .wave-footer-subheading {
           margin-bottom: 1rem;
           color: var(--soft-white);
@@ -214,46 +205,6 @@ export default function Footer() {
           font-size: 1.05rem;
           font-weight: 700;
           letter-spacing: -0.02em;
-        }
-
-        .wave-footer-form {
-          display: flex;
-          flex-direction: column;
-          gap: 0.65rem;
-        }
-
-        .wave-footer-label {
-          font-size: 0.85rem;
-          font-weight: 600;
-          color: var(--text-secondary);
-        }
-
-        .wave-footer-input {
-          width: 100%;
-          height: 42px;
-          padding: 0 0.85rem;
-          border: 1px solid var(--border-strong);
-          border-radius: var(--radius-sm);
-          background: rgba(246, 244, 240, 0.85);
-          backdrop-filter: blur(6px);
-          color: var(--soft-white);
-          font-size: 0.9rem;
-          outline: none;
-          transition: border-color var(--transition);
-        }
-
-        .wave-footer-input::placeholder {
-          color: var(--muted-text);
-        }
-
-        .wave-footer-input:focus {
-          border-color: var(--accent);
-        }
-
-        .wave-footer-submit {
-          width: 100%;
-          min-height: 42px;
-          padding: 0.65rem 1rem;
         }
 
         .wave-footer-links {
@@ -270,7 +221,7 @@ export default function Footer() {
         }
 
         .wave-footer-link:hover {
-          color: var(--accent);
+          color: var(--accent-text);
         }
 
         .wave-footer-address {
@@ -311,7 +262,7 @@ export default function Footer() {
         .wave-footer-top-btn {
           background: rgba(255, 72, 41, 0.12);
           border: 1px solid rgba(255, 72, 41, 0.3);
-          color: var(--accent);
+          color: var(--accent-text);
           padding: 0.55rem 1.05rem;
           border-radius: var(--radius-sm);
           font-size: 0.84rem;

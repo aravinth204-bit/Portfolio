@@ -104,7 +104,7 @@ export default function Contact() {
       setForm({ name: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
     } catch (err) {
-      console.error('EmailJS error:', err);
+      console.error('EmailJS error:', err?.status, err?.text ?? err);
       setStatus('error');
       setTimeout(() => setStatus('idle'), 4000);
     }
@@ -167,8 +167,8 @@ export default function Contact() {
                     transition: 'all 0.2s ease',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = c.color + '55';
-                    e.currentTarget.style.background = c.bg;
+                    e.currentTarget.style.borderColor = 'var(--border-strong)';
+                    e.currentTarget.style.background = 'var(--surface-hover)';
                     e.currentTarget.style.transform = 'translateX(4px)';
                   }}
                   onMouseLeave={e => {
@@ -186,16 +186,16 @@ export default function Contact() {
                     {c.icon}
                   </div>
                   <div style={{ overflow: 'hidden' }}>
-                    <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700,
+                    <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700,
                       textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                       {c.label}
                     </p>
-                    <p style={{ fontSize: '0.88rem', fontWeight: 600, color: c.color,
+                    <p style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)',
                       whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {c.value}
                     </p>
                   </div>
-                  <svg style={{ marginLeft: 'auto', flexShrink: 0, color: c.color, opacity: 0.6 }}
+                  <svg aria-hidden="true" style={{ marginLeft: 'auto', flexShrink: 0, color: 'var(--text-muted)' }}
                     width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     <path d="M7 17 17 7M7 7h10v10"/>

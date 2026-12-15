@@ -203,7 +203,7 @@
 
 .featured-badge {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent-dark);
   background: var(--accent-light);
@@ -216,7 +216,7 @@
 
 .featured-category {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted-text);
   font-weight: 500;
 }
@@ -282,7 +282,7 @@
 
 .secondary-category-label {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--muted-text);
   font-weight: 600;
   text-transform: uppercase;

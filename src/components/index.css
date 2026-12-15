@@ -2,12 +2,14 @@
   --hero-page: #f6f4f0;
   --hero-paper: #efe9df;
   --hero-ink: #171412;
-  --hero-muted: #77716e;
+  --hero-muted: #6b6562;
   --hero-accent: #ff4829;
+  --hero-accent-text: #c2321a;
 
   --midnight: var(--hero-page);
   --charcoal: var(--hero-paper);
   --accent: var(--hero-accent);
+  --accent-text: var(--hero-accent-text);
   --accent-hover: #e83d23;
   --accent-glow: rgba(255, 72, 41, 0.18);
   --soft-white: var(--hero-ink);
@@ -155,7 +157,7 @@ ul {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.25rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -266,21 +268,37 @@ ul {
   transform: translateY(-4px);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+:root {
+  /* Thumb is 3.2:1 against the track so scroll position stays visible */
+  --scrollbar-thumb: #8f877f;
+  --scrollbar-track: var(--midnight);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--midnight);
-}
+/* Legacy fallback for WebKit/Blink browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #c9c1b6;
-  border-radius: 8px;
-}
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
 }
 
 @keyframes pulse {

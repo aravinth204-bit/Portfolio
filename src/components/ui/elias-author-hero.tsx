@@ -1771,7 +1771,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   --color-ea-page: #f6f4f0;
   --color-ea-accent: #ff4829;
   --color-ea-ink: #171412;
-  --color-ea-muted: #77716e;
+  --color-ea-muted: #6b6562;
+  --color-ea-accent-text: #c2321a;
   --color-ea-paper: #efe9df;
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -2136,7 +2137,7 @@ html {
 }
 
 .ea-nav-link[aria-current='page'] {
-  color: var(--color-ea-accent);
+  color: var(--color-ea-accent-text);
 }
 
 .ea-nav-link[aria-current='page']::before {
@@ -2232,7 +2233,7 @@ html {
     align-items: center;
     gap: 8px;
     color: var(--color-ea-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -2501,7 +2502,7 @@ html {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75em;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   margin-bottom: 14px;
 }
@@ -2608,7 +2609,7 @@ html {
 .ea-letter-eyebrow {
   padding-right: 64px;
   color: var(--color-ea-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -2625,8 +2626,8 @@ html {
   padding: 0 0 0 0.16em;
   border: 2px solid var(--color-ea-accent);
   border-radius: 50%;
-  color: var(--color-ea-accent);
-  font-size: 10.5px;
+  color: var(--color-ea-accent-text);
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -2704,7 +2705,7 @@ html {
 .ea-letter-meta {
   margin-top: auto;
   color: var(--color-ea-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2838,7 +2839,7 @@ html {
   aspect-ratio: 1;
   border: 0.5cqw solid var(--color-ea-accent);
   border-radius: 50%;
-  color: var(--color-ea-accent);
+  color: var(--color-ea-accent-text);
   font-size: 2.6cqw;
   font-weight: 700;
   line-height: 1.35;
@@ -3038,7 +3039,7 @@ html {
 
   .ea-letter-eyebrow,
   .ea-letter-meta {
-    font-size: max(10px, 11 * var(--ea-u));
+    font-size: max(12px, 11 * var(--ea-u));
   }
 
   .ea-letter-stamp {
@@ -3046,7 +3047,7 @@ html {
     right: calc(18 * var(--ea-u));
     width: max(64px, 78 * var(--ea-u));
     height: max(64px, 78 * var(--ea-u));
-    font-size: max(9px, 10.5 * var(--ea-u));
+    font-size: max(12px, 10.5 * var(--ea-u));
   }
 
   .ea-letter-greeting {
@@ -3087,7 +3088,7 @@ html {
   /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: max(10px, 11 * var(--ea-u));
+    font-size: max(12px, 11 * var(--ea-u));
     letter-spacing: 0.15em;
     margin-bottom: calc(18 * var(--ea-u));
   }
@@ -3138,7 +3139,7 @@ html {
   }
 
   .ea-book-topics {
-    font-size: max(11px, 12.5 * var(--ea-u));
+    font-size: max(12px, 12.5 * var(--ea-u));
   }
 
   .ea-socials {
@@ -3389,7 +3390,7 @@ html {
 }
 
 .ea-book-page-chapter {
-  color: var(--color-ea-accent);
+  color: var(--color-ea-accent-text);
   font-size: 3cqh;
   font-weight: 600;
   letter-spacing: 0.16em;
