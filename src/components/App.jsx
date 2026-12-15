@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './index.css';
@@ -14,10 +14,13 @@ import Contact from './Contact';
 import Footer from './Footer';
 import { MotionChrome } from './MotionChrome';
 import MotionJourney from './MotionJourney';
+import { startSmoothScroll } from './smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  useEffect(() => startSmoothScroll(), []);
+
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
 
