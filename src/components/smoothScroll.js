@@ -14,11 +14,8 @@ export function startSmoothScroll() {
   lenis = new Lenis({
     lerp: 0.065, // lower = smoother, longer glide
     wheelMultiplier: 0.85,
-    // Smooth touch scrolling on phones/tablets too
-    syncTouch: true,
-    syncTouchLerp: 0.08,
-    touchInertiaExponent: 1.5,
-    touchMultiplier: 1,
+    // Touch screens keep the phone's own scrolling: it runs off the main thread, so animations can never stall it
+    syncTouch: false,
     anchors: true, // in-page #links glide too, honouring the nav's scroll-padding-top
     autoRaf: false,
   });

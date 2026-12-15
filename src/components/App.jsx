@@ -83,22 +83,42 @@ export default function App() {
               ease: 'power3.out',
               scrollTrigger: { trigger: skills, start: 'top 78%', once: true },
             });
-            gsap.fromTo(skills.querySelectorAll('.skill-option'), {
-              clipPath: 'inset(0 0 0 100%)',
-            }, {
-              clipPath: 'inset(0 0 0 0%)',
-              duration: 0.55,
-              stagger: 0.08,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: skills.querySelector('.skills-explorer'), start: 'top 80%', once: true },
-            });
-            gsap.fromTo(skills.querySelector('.skill-detail'), { clipPath: 'inset(0 0 0 12%)', autoAlpha: 0 }, {
-              clipPath: 'inset(0 0 0 0%)',
-              autoAlpha: 1,
-              duration: 0.68,
-              ease: 'power3.out',
-              scrollTrigger: { trigger: skills.querySelector('.skills-explorer'), start: 'top 80%', once: true },
-            });
+            if (window.matchMedia('(max-width: 992px), (hover: none)').matches) {
+              // Phones/tablets: cards are stacked, so reveal each one as it enters, sliding in from the right.
+              // Only transform + opacity, which the GPU animates without repainting.
+              const cards = skills.querySelectorAll('.skill-option');
+              gsap.set(cards, { x: 48, autoAlpha: 0, force3D: true });
+              ScrollTrigger.batch(cards, {
+                start: 'top 90%',
+                once: true,
+                onEnter: batch => gsap.to(batch, {
+                  x: 0,
+                  autoAlpha: 1,
+                  duration: 0.7,
+                  stagger: 0.08,
+                  ease: 'power3.out',
+                  force3D: true,
+                  overwrite: true,
+                }),
+              });
+            } else {
+              gsap.fromTo(skills.querySelectorAll('.skill-option'), {
+                clipPath: 'inset(0 0 0 100%)',
+              }, {
+                clipPath: 'inset(0 0 0 0%)',
+                duration: 0.55,
+                stagger: 0.08,
+                ease: 'power2.out',
+                scrollTrigger: { trigger: skills.querySelector('.skills-explorer'), start: 'top 80%', once: true },
+              });
+              gsap.fromTo(skills.querySelector('.skill-detail'), { clipPath: 'inset(0 0 0 12%)', autoAlpha: 0 }, {
+                clipPath: 'inset(0 0 0 0%)',
+                autoAlpha: 1,
+                duration: 0.68,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: skills.querySelector('.skills-explorer'), start: 'top 80%', once: true },
+              });
+            }
         }
 
         const approachIntro = document.querySelector('.approach-intro');

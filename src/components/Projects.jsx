@@ -83,12 +83,20 @@ export default function Projects() {
               '<0.15',
             );
         } else {
-          // Touch screens: a short, light fade-up so the reveal never fights the scroll
-          timeline.fromTo(
-            [copy, preview],
-            { y: 24, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08, ease: 'power2.out' },
-          );
+          // Touch screens (stacked layout): image slides in right-to-left like the laptop view,
+          // text fades up after it. Transform + opacity only, GPU-composited.
+          timeline
+            .fromTo(
+              preview,
+              { x: 64, autoAlpha: 0 },
+              { x: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', force3D: true },
+            )
+            .fromTo(
+              copy,
+              { y: 20, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power2.out', force3D: true },
+              '<0.2',
+            );
         }
 
         if (pointerFine) {
