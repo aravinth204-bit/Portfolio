@@ -1,0 +1,255 @@
+.doom-bar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.doom-bar .container {
+  display: flex;
+  min-height: var(--nav-height);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.doom-brand {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.doom-back {
+  padding-block: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.doom-back:hover {
+  color: var(--accent-text);
+}
+
+.doom-hero {
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 75% 45%, #0d2a78, transparent 38rem),
+    #03061a;
+  color: #f1f5f9;
+}
+
+.doom-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.doom-hero .section-tag {
+  color: #62dcff;
+}
+
+.doom-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.doom-lead {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  color: #d5def3;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.doom-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.doom-stack li {
+  border: 1px solid #3a4c8d;
+  border-radius: 99px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.doom-note {
+  margin-top: 1.5rem;
+  color: #a3b4da;
+  font-size: 0.9rem;
+}
+
+.doom-phone {
+  display: block;
+  width: 100%;
+  max-width: 21rem;
+  margin-inline: auto;
+  border-radius: 2.6rem;
+  padding: 0.55rem;
+  background: linear-gradient(145deg, #3a4468, #0c1022 40%, #29304f);
+  box-shadow: 0 24px 60px rgba(3, 6, 26, 0.35);
+}
+
+.doom-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 2.1rem;
+}
+
+.doom-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2.25rem 3rem;
+  margin-top: 2.5rem;
+}
+
+.doom-features li {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1.1rem;
+}
+
+.doom-features h3,
+.doom-about h2 {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.doom-features p,
+.doom-about p,
+.doom-case p {
+  color: var(--text-secondary);
+}
+
+.doom-screens {
+  background: var(--surface);
+}
+
+.doom-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: 3rem;
+}
+
+.doom-gallery figcaption {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.doom-case {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.doom-case p {
+  margin-top: 1rem;
+}
+
+.doom-results {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.doom-results caption {
+  padding-bottom: 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.doom-results th,
+.doom-results td {
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0.75rem 1rem 0;
+  text-align: left;
+}
+
+.doom-results thead th {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.doom-results tbody th {
+  font-weight: 600;
+}
+
+.doom-results td {
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.doom-results td:last-child {
+  width: 40%;
+  color: var(--text-primary);
+}
+
+.doom-results td:last-child::after {
+  display: block;
+  width: var(--part);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  content: '';
+}
+
+.doom-about {
+  padding-top: 0;
+}
+
+.doom-about .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+}
+
+.doom-end {
+  background: var(--surface);
+  text-align: center;
+}
+
+.doom-end .btn {
+  margin-top: 1.25rem;
+}
+
+.doom-foot {
+  padding-block: 1.75rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .doom-hero .container,
+  .doom-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doom-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .doom-phone {
+    max-width: 17rem;
+  }
+}

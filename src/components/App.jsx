@@ -21,6 +21,13 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   useEffect(() => startSmoothScroll(), []);
 
+  // Links from another page, like /#projects: the section exists only now, so the browser could not find it.
+  useEffect(() => {
+    if (window.location.hash.length > 1) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
 

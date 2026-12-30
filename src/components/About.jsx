@@ -34,7 +34,8 @@ export default function About() {
             </h2>
             <p>
               I build modern web experiences with React, JavaScript, HTML and CSS. My work
-              ranges from landing pages to full-stack applications.
+              ranges from landing pages to full-stack applications. I also build with AI, like Doom,
+              my Tamil voice assistant for Android.
             </p>
             <p>
               I care about clear interfaces, maintainable code and the details that make a

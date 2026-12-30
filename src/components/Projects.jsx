@@ -7,6 +7,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
   {
+    id: 'doom',
+    screenshot: '/Doom.jpg',
+    imageAlt: 'Doom, a Tamil voice assistant, shown on three phones',
+    title: 'Doom',
+    tagline: 'Tamil Voice Assistant for Android',
+    desc: 'A personal assistant that wakes on “Hey Doom”, speaks Tamil, reads and replies to messages, handles calls and sets reminders by voice.',
+    tags: ['Android', 'Kotlin', 'Voice AI', 'Gemini'],
+    page: '/doom/',
+  },
+  {
     id: 'aari',
     screenshot: '/aari.jpg',
     imageAlt: 'Screenshot of the Aari Work website and admin portal',
@@ -37,6 +47,11 @@ const projects = [
     liveUrl: 'https://play-infinity.vercel.app/',
   },
 ];
+
+// A page of this site opens in the same tab, a live site in a new one.
+const linkTo = ({ page, liveUrl }) => (
+  page ? { href: page } : { href: liveUrl, target: '_blank', rel: 'noopener noreferrer' }
+);
 
 export default function Projects() {
   const sectionRef = useRef(null);
@@ -149,7 +164,7 @@ export default function Projects() {
             <h2 className="section-heading">Things I’ve built.</h2>
           </div>
           <p className="section-sub">
-            A few things I’ve built. Open any one to try it live.
+            Websites, web apps and a voice assistant. Open any one to see it.
           </p>
         </div>
 
@@ -159,9 +174,7 @@ export default function Projects() {
               <div className="project-card-inner">
                 <a
                   className="project-preview"
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...linkTo(project)}
                   aria-label={`View ${project.title} project`}
                 >
                   <span className="project-preview-image-frame" aria-hidden="true">
@@ -175,7 +188,7 @@ export default function Projects() {
                       decoding="async"
                     />
                   </span>
-                  <span className="project-preview-action">Open live site</span>
+                  <span className="project-preview-action">{project.page ? 'See the project' : 'Open live site'}</span>
                 </a>
 
                 <div className="project-copy">
@@ -190,7 +203,7 @@ export default function Projects() {
                       {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                     </ul>
 
-                    <a className="project-cta" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    <a className="project-cta" {...linkTo(project)}>
                       View project
                       <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                         <path d="M4.5 10h10.75M10.5 5.25 15.25 10l-4.75 4.75" />

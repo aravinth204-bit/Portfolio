@@ -2514,6 +2514,10 @@ html {
   margin-bottom: 22px;
 }
 
+.ea-intro-headline > span {
+  display: block;
+}
+
 .ea-intro-rule {
   width: 52px;
   height: 2px;
