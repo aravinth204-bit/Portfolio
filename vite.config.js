@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'doom/index.html'],
+      input: ['index.html', 'doom/index.html', 'isai/index.html'],
     },
   },
 })

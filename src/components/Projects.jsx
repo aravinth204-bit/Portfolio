@@ -39,12 +39,12 @@ const projects = [
   {
     id: 'isai',
     screenshot: '/Isai.jpg',
-    imageAlt: 'Screenshot of the Isai ad-free music web app',
+    imageAlt: 'Isai, a Tamil music web app, on a computer and a phone',
     title: 'Isai',
-    tagline: 'Ad-Free Personal Music Web App',
-    desc: 'Personal music streaming web app built for distraction-free listening with zero ads and a clean player.',
-    tags: ['React', 'Audio Player', 'Ad-Free', 'Web App'],
-    liveUrl: 'https://play-infinity.vercel.app/',
+    tagline: 'Tamil Music Web App',
+    desc: 'A music web app for Tamil songs: search, a queue that keeps the mood, and lyrics in time with the song.',
+    tags: ['React', 'Tailwind CSS', 'Vercel Functions', 'Web App'],
+    page: '/isai/',
   },
 ];
 

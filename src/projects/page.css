@@ -1,4 +1,4 @@
-.doom-bar {
+.case-bar {
   position: sticky;
   z-index: 10;
   top: 0;
@@ -6,14 +6,14 @@
   background: var(--bg);
 }
 
-.doom-bar .container {
+.case-bar .container {
   display: flex;
   min-height: var(--nav-height);
   align-items: center;
   justify-content: space-between;
 }
 
-.doom-brand {
+.case-brand {
   color: var(--accent);
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -21,25 +21,40 @@
   letter-spacing: -0.04em;
 }
 
-.doom-back {
+.case-back {
   padding-block: 0.75rem;
   font-size: 0.92rem;
   font-weight: 700;
 }
 
-.doom-back:hover {
+.case-back:hover {
   color: var(--accent-text);
 }
 
-.doom-hero {
+/* Each project has the colours of its app */
+.case-doom {
+  --night: #03061a;
+  --glow: #0d2a78;
+  --light: #62dcff;
+  --line: #3a4c8d;
+}
+
+.case-isai {
+  --night: #160a14;
+  --glow: #7a2f1c;
+  --light: #ffb347;
+  --line: #7d4a45;
+}
+
+.case-hero {
   overflow: clip;
   background:
-    radial-gradient(ellipse at 75% 45%, #0d2a78, transparent 38rem),
-    #03061a;
+    radial-gradient(ellipse at 75% 45%, var(--glow), transparent 38rem),
+    var(--night);
   color: #f1f5f9;
 }
 
-.doom-hero .container {
+.case-hero .container {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
   align-items: center;
@@ -47,11 +62,11 @@
   padding-block: clamp(3rem, 6vw, 5rem);
 }
 
-.doom-hero .section-tag {
-  color: #62dcff;
+.case-hero .section-tag {
+  color: var(--light);
 }
 
-.doom-hero h1 {
+.case-hero h1 {
   font-family: var(--font-display);
   font-size: clamp(4.5rem, 13vw, 10rem);
   font-weight: 800;
@@ -59,36 +74,48 @@
   letter-spacing: -0.06em;
 }
 
-.doom-lead {
+.case-lead {
   max-width: 34rem;
   margin-top: 1.75rem;
-  color: #d5def3;
+  color: #e3e8f2;
   font-size: var(--text-lg);
   line-height: 1.6;
 }
 
-.doom-stack {
+.case-stack {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1.75rem;
 }
 
-.doom-stack li {
-  border: 1px solid #3a4c8d;
+.case-stack li {
+  border: 1px solid var(--line);
   border-radius: 99px;
   padding: 0.3rem 0.8rem;
   font-size: 0.82rem;
   font-weight: 600;
 }
 
-.doom-note {
+.case-note {
   margin-top: 1.5rem;
-  color: #a3b4da;
+  color: #c3c9d6;
   font-size: 0.9rem;
 }
 
-.doom-phone {
+.case-hero .btn {
+  margin-top: 1.75rem;
+}
+
+.case-wide {
+  width: 100%;
+  height: auto;
+  margin-top: 3rem;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(3, 6, 26, 0.35);
+}
+
+.case-phone {
   display: block;
   width: 100%;
   max-width: 21rem;
@@ -99,26 +126,27 @@
   box-shadow: 0 24px 60px rgba(3, 6, 26, 0.35);
 }
 
-.doom-phone img {
+.case-phone img {
   width: 100%;
   height: auto;
   border-radius: 2.1rem;
 }
 
-.doom-features {
+.case-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 2.25rem 3rem;
   margin-top: 2.5rem;
 }
 
-.doom-features li {
+.case-features li {
   border-top: 1px solid var(--border-strong);
   padding-top: 1.1rem;
 }
 
-.doom-features h3,
-.doom-about h2 {
+.case-features h3,
+.case-steps h3,
+.case-about h2 {
   margin-bottom: 0.5rem;
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -127,83 +155,105 @@
   letter-spacing: -0.03em;
 }
 
-.doom-features p,
-.doom-about p,
-.doom-case p {
+.case-features p,
+.case-steps p,
+.case-about p,
+.case-study p {
   color: var(--text-secondary);
 }
 
-.doom-screens {
+.case-steps {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.case-steps li {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1.1rem;
+}
+
+.case-steps p {
+  margin-top: 0;
+}
+
+.case-screens {
   background: var(--surface);
 }
 
-.doom-gallery {
+.case-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 5vw, 4rem);
   margin-top: 3rem;
 }
 
-.doom-gallery figcaption {
+.case-pair {
+  max-width: 48rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: auto;
+}
+
+.case-gallery figcaption {
   margin-top: 1.25rem;
   color: var(--text-secondary);
   font-size: 0.95rem;
   text-align: center;
 }
 
-.doom-case {
+.case-study {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
 }
 
-.doom-case p {
+.case-study p {
   margin-top: 1rem;
 }
 
-.doom-results {
+.case-results {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
-.doom-results caption {
+.case-results caption {
   padding-bottom: 1rem;
   font-weight: 700;
   text-align: left;
 }
 
-.doom-results th,
-.doom-results td {
+.case-results th,
+.case-results td {
   border-bottom: 1px solid var(--border);
   padding: 1rem 0.75rem 1rem 0;
   text-align: left;
 }
 
-.doom-results thead th {
+.case-results thead th {
   color: var(--text-muted);
   font-size: 0.85rem;
   font-weight: 600;
 }
 
-.doom-results tbody th {
+.case-results tbody th {
   font-weight: 600;
 }
 
-.doom-results td {
+.case-results td {
   color: var(--text-muted);
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
 }
 
-.doom-results td:last-child {
+.case-results td:last-child {
   width: 40%;
   color: var(--text-primary);
 }
 
-.doom-results td:last-child::after {
+.case-results td:last-child::after {
   display: block;
   width: var(--part);
   height: 6px;
@@ -212,26 +262,26 @@
   content: '';
 }
 
-.doom-about {
+.case-about {
   padding-top: 0;
 }
 
-.doom-about .container {
+.case-about .container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 2.5rem clamp(2rem, 6vw, 5rem);
 }
 
-.doom-end {
+.case-end {
   background: var(--surface);
   text-align: center;
 }
 
-.doom-end .btn {
+.case-end .btn {
   margin-top: 1.25rem;
 }
 
-.doom-foot {
+.case-foot {
   padding-block: 1.75rem;
   color: var(--text-muted);
   font-size: 0.88rem;
@@ -239,17 +289,18 @@
 }
 
 @media (max-width: 800px) {
-  .doom-hero .container,
-  .doom-case {
+  .case-hero .container,
+  .case-study {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .doom-gallery {
+  .case-gallery,
+  .case-pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 
-  .doom-phone {
+  .case-phone {
     max-width: 17rem;
   }
 }
