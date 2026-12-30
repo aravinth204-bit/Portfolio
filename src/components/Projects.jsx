@@ -19,22 +19,22 @@ const projects = [
   {
     id: 'aari',
     screenshot: '/aari.jpg',
-    imageAlt: 'Screenshot of the Aari Work website and admin portal',
+    imageAlt: 'The Aari Work Studio website on a computer and its admin panel on a phone',
     title: 'Aari Work Studio',
-    tagline: 'Landing Page & Admin Portal',
-    desc: 'Custom embroidery showcase with a landing page for customers and an admin panel to manage designs and inquiries.',
-    tags: ['React', 'Admin Panel', 'Landing Page', 'Responsive'],
-    liveUrl: 'https://aari-work-web.vercel.app/',
+    tagline: 'Studio Website & Admin Panel',
+    desc: 'A website and an order book for a hand embroidery studio: design gallery, enquiries, orders, WhatsApp reminders and bills.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Admin Panel'],
+    page: '/aari/',
   },
   {
     id: 'sugar-admin',
     screenshot: '/Sugar-Admin.jpg',
-    imageAlt: 'Screenshot of the Sugar sales and inventory admin panel',
-    title: 'Sugar Admin Panel',
-    tagline: 'Sales & Inventory Management',
-    desc: 'Admin dashboard built to manage sugar stock, daily sales, orders, and business operations in one place.',
-    tags: ['React', 'Dashboard', 'Inventory', 'Admin UI'],
-    liveUrl: 'https://sugar-adminpannel.vercel.app/',
+    imageAlt: 'Karumbu Ledger, a shop accounts app, on a computer and a phone',
+    title: 'Karumbu Ledger',
+    tagline: 'Shop Accounts for a Sugar Business',
+    desc: 'Daily sales, customer dues, stock, expenses and profit on a phone, in Tamil and English, with UPI QR codes and WhatsApp bills.',
+    tags: ['Next.js', 'Supabase', 'PostgreSQL', 'Dashboard'],
+    page: '/sugar/',
   },
   {
     id: 'isai',
@@ -47,11 +47,6 @@ const projects = [
     page: '/isai/',
   },
 ];
-
-// A page of this site opens in the same tab, a live site in a new one.
-const linkTo = ({ page, liveUrl }) => (
-  page ? { href: page } : { href: liveUrl, target: '_blank', rel: 'noopener noreferrer' }
-);
 
 export default function Projects() {
   const sectionRef = useRef(null);
@@ -174,7 +169,7 @@ export default function Projects() {
               <div className="project-card-inner">
                 <a
                   className="project-preview"
-                  {...linkTo(project)}
+                  href={project.page}
                   aria-label={`View ${project.title} project`}
                 >
                   <span className="project-preview-image-frame" aria-hidden="true">
@@ -188,7 +183,7 @@ export default function Projects() {
                       decoding="async"
                     />
                   </span>
-                  <span className="project-preview-action">{project.page ? 'See the project' : 'Open live site'}</span>
+                  <span className="project-preview-action">See the project</span>
                 </a>
 
                 <div className="project-copy">
@@ -203,7 +198,7 @@ export default function Projects() {
                       {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                     </ul>
 
-                    <a className="project-cta" {...linkTo(project)}>
+                    <a className="project-cta" href={project.page}>
                       View project
                       <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                         <path d="M4.5 10h10.75M10.5 5.25 15.25 10l-4.75 4.75" />

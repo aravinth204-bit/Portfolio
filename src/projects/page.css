@@ -46,6 +46,26 @@
   --line: #7d4a45;
 }
 
+/* Long names */
+.case-aari h1,
+.case-sugar h1 {
+  font-size: clamp(3.4rem, 8.5vw, 6.75rem);
+}
+
+.case-aari {
+  --night: #1d0a10;
+  --glow: #6b2638;
+  --light: #e3bf86;
+  --line: #7d4a52;
+}
+
+.case-sugar {
+  --night: #08150e;
+  --glow: #285d42;
+  --light: #a9dc9b;
+  --line: #3f6b52;
+}
+
 .case-hero {
   overflow: clip;
   background:
@@ -101,6 +121,10 @@
   margin-top: 1.5rem;
   color: #c3c9d6;
   font-size: 0.9rem;
+}
+
+.case-note a {
+  text-decoration: underline;
 }
 
 .case-hero .btn {
